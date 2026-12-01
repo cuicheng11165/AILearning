@@ -10,11 +10,7 @@
 
 原始 Transformer 采用 **编码器-解码器（Encoder-Decoder）** 架构，最初面向机器翻译等序列到序列任务：
 
-```text
-输入序列 ──► Embedding + 位置编码 ──► [ Encoder × N ] ──┐
-                                                       ▼ (提供 K, V)
-输出序列 ──► Embedding + 位置编码 ──► [ Decoder × N ] ──► Linear + Softmax ──► 预测下一个 Token
-```
+![Transformer 原始架构（Encoder-Decoder）总览](../assets/transformer-encoder-decoder.svg)
 
 - **Encoder（编码器）**：由 $N$ 个相同层堆叠（原论文为 6 层），负责充分理解输入序列的上下文语义。
 - **Decoder（解码器）**：同样由 $N$ 层堆叠，结合编码器输出与已生成的内容，**自回归（逐个 Token）** 地生成输出序列。
@@ -81,21 +77,7 @@ $$
 
 ### 2.2 Transformer 在完整 LLM 流水线中的位置
 
-```text
-用户输入文本
-    │
-    ▼
-[1. Tokenizer 分词器]      ── 将文本切分为数字 Token ID（如 BPE）
-    │
-    ▼
-[2. Transformer 主干网络]   ── ★ 核心算力与知识载体（堆叠几十至上百层 Decoder + 权重参数）
-    │
-    ▼
-[3. 采样与解码策略]         ── 根据概率分布选择下一个 Token（Temperature / Top-P 等）
-    │
-    ▼
-[4. Tokenizer 反解码]      ── 将 Token ID 还原为人类可读文字（循环往复，逐字输出）
-```
+![Transformer 在完整 LLM 流水线中的位置](../assets/llm-transformer-pipeline.svg)
 
 ### 2.3 从原版 Transformer 到现代 LLM 的三层演进
 
@@ -113,27 +95,7 @@ $$
 
 一个 LLM 主干由几十到上百个结构相同、参数独立的 Transformer Block 串联堆叠而成（如 LLaMA-3-8B 有 32 层，GPT-3 有 96 层），每层输入输出维度一致（`[序列长度, d_model]`）：
 
-```text
-输入 x（残差流 Residual Stream）
-  │
-  ├───────────────────────────────┐
-  ▼                               │
-[ RMSNorm ]                       │
-  ▼                               │
-[ Masked Multi-Head Attention ]   │  ◄── 阶段一：跨 Token 交流（混合上下文信息）
-  │                               │
-  ▼ (+) ◄─────────────────────────┘  （残差连接）
-  │
-  ├───────────────────────────────┐
-  ▼                               │
-[ RMSNorm ]                       │
-  ▼                               │
-[ MLP / FFN ]                     │  ◄── 阶段二：单 Token 思考（特征加工、检索知识）
-  │                               │
-  ▼ (+) ◄─────────────────────────┘  （残差连接）
-  │
-输出 x'（送入下一个 Transformer Block）
-```
+![Transformer Block（Pre-LN 架构）内部结构与残差流](../assets/transformer-block.svg)
 
 - **核心分工**：
   - **Attention（横向沟通）**：在序列维度混合不同 Token 的信息，把相关上下文搬运到当前 Token。
@@ -141,6 +103,8 @@ $$
 - **残差流（Residual Stream）视角**：主干线如同信息传送带，每层 Attention 和 MLP 读取当前表征、算出增量更新并叠加回传送带。浅层 Block 偏向词法与局部语法，中深层 Block 偏向抽象语义、推理与世界知识。
 
 ### 3.2 MLP Weights 的组成与参数占比
+
+![MLP Weights 结构（SwiGLU）与键值记忆库原理](../assets/mlp-weights-swiglu.svg)
 
 在标准稠密（Dense）Transformer Block 中，**MLP 占据了约 2/3（~67%）的参数量**，Attention 约占 1/3。MLP Weights 具体指构成 MLP 的线性变换矩阵：
 

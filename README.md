@@ -24,7 +24,11 @@ AILearning/
 │   │   └── 08-transformer.md                          # Transformer 架构、LLM 关系与 Transformer Blocks / MLP Weights 介绍
 │   └── assets/                                        # 文档配图与示意图（SVG）
 │       ├── activation-functions.svg                   # Sigmoid / ReLU / GELU 函数与导数对比图
-│       └── activation-functions-more.svg              # 其他常见激活函数（Tanh / SiLU / Mish 等）对比图
+│       ├── activation-functions-more.svg              # 其他常见激活函数（Tanh / SiLU / Mish 等）对比图
+│       ├── transformer-encoder-decoder.svg            # Transformer 原始 Encoder-Decoder 整体架构图
+│       ├── llm-transformer-pipeline.svg               # Transformer 在完整 LLM 流水线中的位置与演进图
+│       ├── transformer-block.svg                      # 现代 LLM 单个 Transformer Block（Pre-LN）与残差流图
+│       └── mlp-weights-swiglu.svg                     # MLP Weights（SwiGLU）结构与键值记忆库原理图
 └── demos/                                             # 可运行代码示例（按主题分类）
     └── mlp/
         └── house_price_prediction.py                  # MLP 房价预测（纯 Python 零依赖 Demo）

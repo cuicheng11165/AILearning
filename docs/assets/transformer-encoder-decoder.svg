@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 580" width="900" height="580" role="img" aria-label="Transformer 原始架构（Encoder-Decoder）总览">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --panel: #f8fafc;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --line: #64748b;
+      --text: #0f172a;
+      --muted: #475569;
+      --blue-bg: #eff6ff;
+      --blue-bd: #3b82f6;
+      --blue-tx: #1d4ed8;
+      --green-bg: #f0fdf4;
+      --green-bd: #22c55e;
+      --green-tx: #15803d;
+      --orange-bg: #fff7ed;
+      --orange-bd: #f97316;
+      --orange-tx: #c2410c;
+      --purple-bg: #faf5ff;
+      --purple-bd: #a855f7;
+      --purple-tx: #7e22ce;
+      --badge-bg: #f1f5f9;
+      --badge-tx: #334155;
+      --bridge: #2563eb;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --panel: #1e293b;
+        --border: #475569;
+        --border-soft: #334155;
+        --line: #94a3b8;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --blue-bg: #172554;
+        --blue-bd: #60a5fa;
+        --blue-tx: #93c5fd;
+        --green-bg: #052e16;
+        --green-bd: #4ade80;
+        --green-tx: #86efac;
+        --orange-bg: #431407;
+        --orange-bd: #fb923c;
+        --orange-tx: #fdba74;
+        --purple-bg: #2e1065;
+        --purple-bd: #c084fc;
+        --purple-tx: #d8b4fe;
+        --badge-bg: #334155;
+        --badge-tx: #e2e8f0;
+        --bridge: #60a5fa;
+      }
+    }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+  </style>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--line)" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--bridge)" />
+    </marker>
+  </defs>
+
+  <!-- Outer background -->
+  <rect x="0.5" y="0.5" width="899" height="579" rx="12" fill="var(--bg)" stroke="var(--border-soft)" />
+
+  <!-- Header -->
+  <text x="24" y="34" font-size="16" font-weight="700" fill="var(--text)">Transformer 原始架构（Encoder-Decoder）总览</text>
+  <text x="876" y="34" font-size="12" text-anchor="end" fill="var(--muted)">数据流自下而上 · 左侧编码输入，右侧自回归生成</text>
+  <line x1="24" y1="48" x2="876" y2="48" stroke="var(--border-soft)" stroke-width="1" />
+
+  <!-- ==================== LEFT: ENCODER ==================== -->
+  <rect x="32" y="190" width="388" height="276" rx="10" fill="var(--panel)" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="48" y="215" font-size="14" font-weight="700" fill="var(--text)">Encoder × N</text>
+  <rect x="314" y="199" width="92" height="22" rx="11" fill="var(--green-bg)" stroke="var(--green-bd)" stroke-width="1" />
+  <text x="360" y="214" font-size="11" font-weight="600" text-anchor="middle" fill="var(--green-tx)">双向语义理解</text>
+
+  <!-- Encoder: FFN + Add&Norm -->
+  <rect x="106" y="238" width="244" height="28" rx="6" fill="var(--badge-bg)" stroke="var(--border)" stroke-width="1.2" />
+  <text x="228" y="256" font-size="12" font-weight="600" text-anchor="middle" fill="var(--badge-tx)">Add &amp; Norm（残差连接 + 层归一化）</text>
+
+  <rect x="106" y="278" width="244" height="44" rx="8" fill="var(--orange-bg)" stroke="var(--orange-bd)" stroke-width="1.5" />
+  <text x="228" y="297" font-size="13" font-weight="700" text-anchor="middle" fill="var(--orange-tx)">Feed-Forward Network (FFN)</text>
+  <text x="228" y="313" font-size="11" text-anchor="middle" fill="var(--muted)">逐 Token 独立非线性变换</text>
+
+  <!-- Encoder: Self-Attention + Add&Norm -->
+  <rect x="106" y="346" width="244" height="28" rx="6" fill="var(--badge-bg)" stroke="var(--border)" stroke-width="1.2" />
+  <text x="228" y="364" font-size="12" font-weight="600" text-anchor="middle" fill="var(--badge-tx)">Add &amp; Norm（残差连接 + 层归一化）</text>
+
+  <rect x="106" y="386" width="244" height="44" rx="8" fill="var(--blue-bg)" stroke="var(--blue-bd)" stroke-width="1.5" />
+  <text x="228" y="405" font-size="13" font-weight="700" text-anchor="middle" fill="var(--blue-tx)">Multi-Head Self-Attention</text>
+  <text x="228" y="421" font-size="11" text-anchor="middle" fill="var(--muted)">双向自注意力：可见全序列</text>
+
+  <!-- Encoder internal arrows -->
+  <line x1="228" y1="386" x2="228" y2="375" stroke="var(--line)" stroke-width="1.6" marker-end="url(#arrow)" />
+  <line x1="228" y1="346" x2="228" y2="323" stroke="var(--line)" stroke-width="1.6" marker-end="url(#arrow)" />
+  <line x1="228" y1="278" x2="228" y2="267" stroke="var(--line)" stroke-width="1.6" marker-end="url(#arrow)" />
+
+  <!-- Encoder residual bypass arrows (left side) -->
+  <path d="M 228 446 L 74 446 L 74 360 L 105 360" fill="none" stroke="var(--line)" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arrow)" />
+  <path d="M 228 334 L 74 334 L 74 252 L 105 252" fill="none" stroke="var(--line)" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arrow)" />
+  <text x="64" y="404" font-size="10.5" text-anchor="middle" fill="var(--muted)" transform="rotate(-90 64 404)">残差</text>
+  <text x="64" y="294" font-size="10.5" text-anchor="middle" fill="var(--muted)" transform="rotate(-90 64 294)">残差</text>
+
+  <!-- Encoder inputs -->
+  <rect x="88" y="486" width="280" height="32" rx="7" fill="var(--purple-bg)" stroke="var(--purple-bd)" stroke-width="1.4" />
+  <text x="228" y="506" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--purple-tx)">Input Embedding + 位置编码</text>
+
+  <rect x="88" y="534" width="280" height="32" rx="7" fill="var(--green-bg)" stroke="var(--green-bd)" stroke-width="1.4" />
+  <text x="228" y="554" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--green-tx)">输入序列（Input Tokens）</text>
+
+  <line x1="228" y1="534" x2="228" y2="519" stroke="var(--line)" stroke-width="1.6" marker-end="url(#arrow)" />
+  <line x1="228" y1="486" x2="228" y2="431" stroke="var(--line)" stroke-width="1.6" marker-end="url(#arrow)" />
+
+  <!-- ==================== RIGHT: DECODER ==================== -->
+  <!-- Top Outputs -->
+  <rect x="534" y="60" width="280" height="32" rx="7" fill="var(--green-bg)" stroke="var(--green-bd)" stroke-width="1.5" />
+  <text x="674" y="80" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--green-tx)">输出概率分布（预测下一个 Token）</text>
+
+  <rect x="564" y="106" width="220" height="30" rx="7" fill="var(--purple-bg)" stroke="var(--purple-bd)" stroke-width="1.4" />
+  <text x="674" y="125" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--purple-tx)">Linear + Softmax</text>
+
+  <line x1="674" y1="106" x2="674" y2="93" stroke="var(--line)" stroke-width="1.6" marker-end="url(#arrow)" />
+
+  <!-- Decoder container -->
+  <rect x="480" y="152" width="388" height="314" rx="10" fill="var(--panel)" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="496" y="176" font-size="14" font-weight="700" fill="var(--text)">Decoder × N</text>
+  <rect x="752" y="160" width="102" height="22" rx="11" fill="var(--blue-bg)" stroke="var(--blue-bd)" stroke-width="1" />
+  <text x="803" y="175" font-size="11" font-weight="600" text-anchor="middle" fill="var(--blue-tx)">自回归逐词生成</text>
+
+  <!-- Decoder Sublayer 3: FFN -->
+  <rect x="546" y="192" width="256" height="26" rx="6" fill="var(--badge-bg)" stroke="var(--border)" stroke-width="1.2" />
+  <text x="674" y="209" font-size="11.5" font-weight="600" text-anchor="middle" fill="var(--badge-tx)">Add &amp; Norm</text>
+
+  <rect x="546" y="226" width="256" height="38" rx="8" fill="var(--orange-bg)" stroke="var(--orange-bd)" stroke-width="1.5" />
+  <text x="674" y="244" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--orange-tx)">Feed-Forward Network (FFN)</text>
+  <text x="674" y="258" font-size="10.5" text-anchor="middle" fill="var(--muted)">逐 Token 独立特征加工</text>
+
+  <!-- Decoder Sublayer 2: Cross-Attention -->
+  <rect x="546" y="282" width="256" height="26" rx="6" fill="var(--badge-bg)" stroke="var(--border)" stroke-width="1.2" />
+  <text x="674" y="299" font-size="11.5" font-weight="600" text-anchor="middle" fill="var(--badge-tx)">Add &amp; Norm</text>
+
+  <rect x="546" y="316" width="256" height="40" rx="8" fill="var(--blue-bg)" stroke="var(--blue-bd)" stroke-width="1.5" />
+  <text x="674" y="334" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--blue-tx)">Cross-Attention（交叉注意力）</text>
+  <text x="674" y="349" font-size="10.5" text-anchor="middle" fill="var(--muted)">Q 来自 Decoder，K / V 来自 Encoder</text>
+
+  <!-- Decoder Sublayer 1: Masked Self-Attention -->
+  <rect x="546" y="374" width="256" height="26" rx="6" fill="var(--badge-bg)" stroke="var(--border)" stroke-width="1.2" />
+  <text x="674" y="391" font-size="11.5" font-weight="600" text-anchor="middle" fill="var(--badge-tx)">Add &amp; Norm</text>
+
+  <rect x="546" y="408" width="256" height="40" rx="8" fill="var(--blue-bg)" stroke="var(--blue-bd)" stroke-width="1.5" />
+  <text x="674" y="426" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--blue-tx)">Masked Self-Attention</text>
+  <text x="674" y="441" font-size="10.5" text-anchor="middle" fill="var(--muted)">因果掩码：遮挡未来 Token</text>
+
+  <!-- Decoder internal arrows -->
+  <line x1="674" y1="408" x2="674" y2="401" stroke="var(--line)" stroke-width="1.6" marker-end="url(#arrow)" />
+  <line x1="674" y1="374" x2="674" y2="357" stroke="var(--line)" stroke-width="1.6" marker-end="url(#arrow)" />
+  <line x1="674" y1="316" x2="674" y2="309" stroke="var(--line)" stroke-width="1.6" marker-end="url(#arrow)" />
+  <line x1="674" y1="282" x2="674" y2="265" stroke="var(--line)" stroke-width="1.6" marker-end="url(#arrow)" />
+  <line x1="674" y1="226" x2="674" y2="219" stroke="var(--line)" stroke-width="1.6" marker-end="url(#arrow)" />
+  <line x1="674" y1="192" x2="674" y2="137" stroke="var(--line)" stroke-width="1.6" marker-end="url(#arrow)" />
+
+  <!-- Decoder residual bypasses (right side) -->
+  <path d="M 674 457 L 832 457 L 832 387 L 803 387" fill="none" stroke="var(--line)" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arrow)" />
+  <path d="M 674 365 L 832 365 L 832 295 L 803 295" fill="none" stroke="var(--line)" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arrow)" />
+  <path d="M 674 273 L 832 273 L 832 205 L 803 205" fill="none" stroke="var(--line)" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arrow)" />
+  <text x="845" y="330" font-size="10.5" text-anchor="middle" fill="var(--muted)" transform="rotate(90 845 330)">残差连接通路</text>
+
+  <!-- Decoder inputs -->
+  <rect x="534" y="486" width="280" height="32" rx="7" fill="var(--purple-bg)" stroke="var(--purple-bd)" stroke-width="1.4" />
+  <text x="674" y="506" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--purple-tx)">Output Embedding + 位置编码</text>
+
+  <rect x="534" y="534" width="280" height="32" rx="7" fill="var(--green-bg)" stroke="var(--green-bd)" stroke-width="1.4" />
+  <text x="674" y="554" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--green-tx)">输出序列（已生成 Tokens，右移一位）</text>
+
+  <line x1="674" y1="534" x2="674" y2="519" stroke="var(--line)" stroke-width="1.6" marker-end="url(#arrow)" />
+  <line x1="674" y1="486" x2="674" y2="449" stroke="var(--line)" stroke-width="1.6" marker-end="url(#arrow)" />
+
+  <!-- ==================== BRIDGE: ENCODER -> DECODER ==================== -->
+  <path d="M 228 238 L 228 148 L 450 148 L 450 336 L 545 336" fill="none" stroke="var(--bridge)" stroke-width="2.2" marker-end="url(#arrow-blue)" />
+  <rect x="260" y="135" width="174" height="26" rx="13" fill="var(--blue-bg)" stroke="var(--blue-bd)" stroke-width="1.3" />
+  <text x="347" y="152" font-size="11.5" font-weight="700" text-anchor="middle" fill="var(--blue-tx)">提供上下文 K, V</text>
+
+  <!-- Top-left evolution note -->
+  <rect x="32" y="60" width="388" height="66" rx="8" fill="var(--panel)" stroke="var(--border-soft)" stroke-width="1" />
+  <text x="48" y="81" font-size="12" font-weight="700" fill="var(--text)">架构演进提示</text>
+  <text x="48" y="100" font-size="11.5" fill="var(--muted)">现代主流 LLM（GPT / LLaMA / Qwen / DeepSeek）裁剪了左侧</text>
+  <text x="48" y="117" font-size="11.5" fill="var(--muted)">Encoder 与 Cross-Attention，仅保留右侧 Decoder-only 结构。</text>
+</svg>

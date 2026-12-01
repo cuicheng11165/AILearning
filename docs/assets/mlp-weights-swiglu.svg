@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 455" width="900" height="455" role="img" aria-label="MLP Weights 结构（SwiGLU）与键值记忆库原理">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --panel: #f8fafc;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --line: #64748b;
+      --text: #0f172a;
+      --muted: #475569;
+      --blue-bg: #eff6ff;
+      --blue-bd: #3b82f6;
+      --blue-tx: #1d4ed8;
+      --green-bg: #f0fdf4;
+      --green-bd: #22c55e;
+      --green-tx: #15803d;
+      --orange-bg: #fff7ed;
+      --orange-bd: #f97316;
+      --orange-tx: #c2410c;
+      --purple-bg: #faf5ff;
+      --purple-bd: #a855f7;
+      --purple-tx: #7e22ce;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --panel: #1e293b;
+        --border: #475569;
+        --border-soft: #334155;
+        --line: #94a3b8;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --blue-bg: #172554;
+        --blue-bd: #60a5fa;
+        --blue-tx: #93c5fd;
+        --green-bg: #052e16;
+        --green-bd: #4ade80;
+        --green-tx: #86efac;
+        --orange-bg: #431407;
+        --orange-bd: #fb923c;
+        --orange-tx: #fdba74;
+        --purple-bg: #2e1065;
+        --purple-bd: #c084fc;
+        --purple-tx: #d8b4fe;
+      }
+    }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+  </style>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--line)" />
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--orange-bd)" />
+    </marker>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="899" height="454" rx="12" fill="var(--bg)" stroke="var(--border-soft)" />
+
+  <!-- Header -->
+  <text x="24" y="34" font-size="16" font-weight="700" fill="var(--text)">MLP Weights 结构（SwiGLU）与“键值记忆库”原理</text>
+  <text x="876" y="34" font-size="12" text-anchor="end" fill="var(--muted)">占稠密模型约 2/3 参数量 · LLM 知识存储主力</text>
+  <line x1="24" y1="48" x2="876" y2="48" stroke="var(--border-soft)" stroke-width="1" />
+
+  <!-- ==================== TOP PANEL: SwiGLU ==================== -->
+  <rect x="24" y="60" width="852" height="206" rx="10" fill="var(--panel)" stroke="var(--border)" stroke-width="1.2" />
+  <text x="40" y="84" font-size="13.5" font-weight="700" fill="var(--text)">1. 现代 LLM 主流 MLP 计算图（SwiGLU 三矩阵权重）</text>
+  <text x="860" y="84" font-size="11.5" text-anchor="end" class="mono" fill="var(--muted)">MLP(x) = W_down · (SiLU(W_gate·x) ⊙ W_up·x)</text>
+
+  <!-- Input x -->
+  <rect x="42" y="138" width="96" height="54" rx="8" fill="var(--green-bg)" stroke="var(--green-bd)" stroke-width="1.5" />
+  <text x="90" y="161" font-size="13" font-weight="700" text-anchor="middle" fill="var(--green-tx)">输入 x</text>
+  <text x="90" y="180" font-size="11" text-anchor="middle" class="mono" fill="var(--muted)">dim = d</text>
+
+  <!-- Split paths -->
+  <path d="M 138 165 L 158 165 L 158 122 L 180 122" fill="none" stroke="var(--line)" stroke-width="1.7" marker-end="url(#arrow)" />
+  <path d="M 138 165 L 158 165 L 158 206 L 180 206" fill="none" stroke="var(--line)" stroke-width="1.7" marker-end="url(#arrow)" />
+
+  <!-- Upper branch: W_gate -> SiLU -->
+  <rect x="182" y="96" width="138" height="52" rx="8" fill="var(--orange-bg)" stroke="var(--orange-bd)" stroke-width="1.8" />
+  <text x="251" y="118" font-size="13" font-weight="700" text-anchor="middle" fill="var(--orange-tx)">W_gate（门控权重）</text>
+  <text x="251" y="136" font-size="11" text-anchor="middle" class="mono" fill="var(--muted)">d → 8/3 d</text>
+
+  <line x1="320" y1="122" x2="346" y2="122" stroke="var(--line)" stroke-width="1.7" marker-end="url(#arrow)" />
+
+  <rect x="348" y="104" width="76" height="36" rx="18" fill="var(--purple-bg)" stroke="var(--purple-bd)" stroke-width="1.5" />
+  <text x="386" y="127" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--purple-tx)">SiLU(·)</text>
+
+  <!-- Lower branch: W_up -->
+  <rect x="182" y="180" width="138" height="52" rx="8" fill="var(--orange-bg)" stroke="var(--orange-bd)" stroke-width="1.8" />
+  <text x="251" y="202" font-size="13" font-weight="700" text-anchor="middle" fill="var(--orange-tx)">W_up（升维权重）</text>
+  <text x="251" y="220" font-size="11" text-anchor="middle" class="mono" fill="var(--muted)">d → 8/3 d</text>
+
+  <!-- Merge into element-wise multiply -->
+  <path d="M 424 122 L 474 122 L 474 146" fill="none" stroke="var(--line)" stroke-width="1.7" marker-end="url(#arrow)" />
+  <path d="M 320 206 L 474 206 L 474 184" fill="none" stroke="var(--line)" stroke-width="1.7" marker-end="url(#arrow)" />
+
+  <circle cx="474" cy="165" r="18" fill="var(--blue-bg)" stroke="var(--blue-bd)" stroke-width="1.8" />
+  <text x="474" y="171" font-size="18" font-weight="700" text-anchor="middle" fill="var(--blue-tx)">⊙</text>
+  <text x="474" y="228" font-size="11" text-anchor="middle" fill="var(--blue-tx)">门控逐元素相乘</text>
+
+  <!-- Arrow to W_down -->
+  <line x1="492" y1="165" x2="536" y2="165" stroke="var(--line)" stroke-width="1.7" marker-end="url(#arrow)" />
+
+  <!-- W_down -->
+  <rect x="538" y="138" width="150" height="54" rx="8" fill="var(--orange-bg)" stroke="var(--orange-bd)" stroke-width="1.8" />
+  <text x="613" y="161" font-size="13" font-weight="700" text-anchor="middle" fill="var(--orange-tx)">W_down（降维权重）</text>
+  <text x="613" y="180" font-size="11" text-anchor="middle" class="mono" fill="var(--muted)">8/3 d → d</text>
+
+  <!-- Arrow to Output -->
+  <line x1="688" y1="165" x2="728" y2="165" stroke="var(--line)" stroke-width="1.7" marker-end="url(#arrow)" />
+
+  <!-- Output -->
+  <rect x="730" y="138" width="128" height="54" rx="8" fill="var(--green-bg)" stroke="var(--green-bd)" stroke-width="1.5" />
+  <text x="794" y="161" font-size="13" font-weight="700" text-anchor="middle" fill="var(--green-tx)">增量输出 Δx</text>
+  <text x="794" y="180" font-size="11" text-anchor="middle" fill="var(--muted)">加回残差流</text>
+
+  <!-- Footnote -->
+  <text x="40" y="254" font-size="11.5" fill="var(--muted)">注：经典两层 MLP（原版 Transformer / GPT-2）仅含 W_up (d → 4d) 与 W_down (4d → d) 两个权重矩阵；SwiGLU 设中间维为 8/3 d 以保持总参数量相当。</text>
+
+  <!-- ==================== BOTTOM PANEL: KV MEMORY ==================== -->
+  <rect x="24" y="282" width="852" height="154" rx="10" fill="var(--panel)" stroke="var(--border)" stroke-width="1.2" />
+  <text x="40" y="306" font-size="13.5" font-weight="700" fill="var(--text)">2. 机理视角：MLP Weights 本质是神经“键值记忆库”（Key-Value Memory）</text>
+
+  <!-- Step 1: Context -->
+  <rect x="40" y="324" width="166" height="92" rx="8" fill="var(--green-bg)" stroke="var(--green-bd)" stroke-width="1.4" />
+  <text x="123" y="348" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--green-tx)">输入上下文向量</text>
+  <text x="123" y="372" font-size="12" font-weight="600" text-anchor="middle" fill="var(--text)">"法国的首都是 ___"</text>
+  <text x="123" y="396" font-size="10.5" text-anchor="middle" fill="var(--muted)">由上一阶段 Attention 汇聚</text>
+
+  <line x1="206" y1="370" x2="232" y2="370" stroke="var(--orange-bd)" stroke-width="1.8" marker-end="url(#arrow-orange)" />
+
+  <!-- Step 2: Keys -->
+  <rect x="234" y="324" width="234" height="92" rx="8" fill="var(--orange-bg)" stroke="var(--orange-bd)" stroke-width="1.6" />
+  <text x="351" y="348" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--orange-tx)">Keys：模式检测器（W_up / W_gate）</text>
+  <text x="351" y="371" font-size="11.5" text-anchor="middle" fill="var(--text)">每一行监听特定语义或语法模式</text>
+  <text x="351" y="393" font-size="11" text-anchor="middle" fill="var(--muted)">命中“法国 + 首都” → 对应神经元高亮激活</text>
+
+  <line x1="468" y1="370" x2="494" y2="370" stroke="var(--orange-bd)" stroke-width="1.8" marker-end="url(#arrow-orange)" />
+
+  <!-- Step 3: Values -->
+  <rect x="496" y="324" width="218" height="92" rx="8" fill="var(--blue-bg)" stroke="var(--blue-bd)" stroke-width="1.6" />
+  <text x="605" y="348" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--blue-tx)">Values：知识内容（W_down 列）</text>
+  <text x="605" y="371" font-size="11.5" text-anchor="middle" fill="var(--text)">按激活强度提取对应列向量</text>
+  <text x="605" y="393" font-size="11" text-anchor="middle" fill="var(--muted)">取出指向“巴黎”的语义方向</text>
+
+  <line x1="714" y1="370" x2="738" y2="370" stroke="var(--line)" stroke-width="1.8" marker-end="url(#arrow)" />
+
+  <!-- Step 4: Write back -->
+  <rect x="740" y="324" width="120" height="92" rx="8" fill="var(--purple-bg)" stroke="var(--purple-bd)" stroke-width="1.4" />
+  <text x="800" y="350" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--purple-tx)">叠加回残差流</text>
+  <text x="800" y="374" font-size="11.5" text-anchor="middle" fill="var(--text)">显著提升“巴黎”</text>
+  <text x="800" y="395" font-size="11" text-anchor="middle" fill="var(--muted)">预测概率</text>
+</svg>
