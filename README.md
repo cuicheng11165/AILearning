@@ -20,7 +20,8 @@ AILearning/
 │   │   ├── 04-deep-graph-learning.md                  # Deep Graph Learning（深度图学习）介绍
 │   │   ├── 05-gat.md                                  # Graph Attention Network（GAT）介绍
 │   │   ├── 06-gcn.md                                  # Graph Convolutional Network（GCN）介绍
-│   │   └── 07-transductive-vs-inductive-in-graph-learning.md  # 图学习中的 Transductive 与 Inductive 范式介绍
+│   │   ├── 07-transductive-vs-inductive-in-graph-learning.md  # 图学习中的 Transductive 与 Inductive 范式介绍
+│   │   └── 08-transformer.md                          # Transformer 架构、LLM 关系与 Transformer Blocks / MLP Weights 介绍
 │   └── assets/                                        # 文档配图与示意图（SVG）
 │       ├── activation-functions.svg                   # Sigmoid / ReLU / GELU 函数与导数对比图
 │       └── activation-functions-more.svg              # 其他常见激活函数（Tanh / SiLU / Mish 等）对比图
@@ -49,6 +50,7 @@ AILearning/
 5. [Graph Attention Network（GAT）介绍](./docs/02-architectures/05-gat.md) — 图注意力机制、与 GCN 的对比、核心计算步骤、多头注意力、GATv2 改进及常见应用。
 6. [Graph Convolutional Network（GCN）介绍](./docs/02-architectures/06-gcn.md) — 从 CNN 到图卷积、对称归一化传播公式、空域/谱域视角、半监督节点分类、与 GraphSAGE/GAT 对比及常见变体。
 7. [图学习中的 Transductive 与 Inductive 范式介绍](./docs/02-architectures/07-transductive-vs-inductive-in-graph-learning.md) — 直推式与归纳式学习的核心区别、数据划分流程、代表方法、常见误区澄清及工程选型建议。
+8. [Transformer 架构、LLM 关系与核心组件介绍](./docs/02-architectures/08-transformer.md) — Transformer 整体结构与五大组件、主流架构变体、LLM 与 Transformer 的关系、Transformer Blocks 残差流分工以及 MLP Weights 键值记忆机制。
 
 ---
 
